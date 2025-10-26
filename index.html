@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Президент - Политическая Стратегия</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Экран загрузки -->
+        <div id="start-screen" class="screen active">
+            <div class="title-section">
+                <h1>ПРЕЗИДЕНТ</h1>
+                <p class="subtitle">Политическая стратегия</p>
+            </div>
+            <div class="intro-text">
+                <p>Вы - президент страны. Ваша задача - управлять государством, принимать сложные решения и удерживать власть.</p>
+                <p>Следите за четырьмя основными показателями:</p>
+                <ul>
+                    <li><strong>Популярность</strong> - поддержка народа</li>
+                    <li><strong>Экономика</strong> - финансовое состояние страны</li>
+                    <li><strong>Армия</strong> - военная мощь</li>
+                    <li><strong>Политика</strong> - влияние во власти</li>
+                </ul>
+                <p>Каждое решение влияет на эти показатели. Если хотя бы один опустится до нуля - игра окончена!</p>
+            </div>
+            <button class="btn-primary" onclick="game.startGame()">Начать игру</button>
+        </div>
+
+        <!-- Главный игровой экран -->
+        <div id="game-screen" class="screen">
+            <!-- Статусная панель -->
+            <div class="status-bar">
+                <div class="president-info">
+                    <h2>Президент <span id="president-name"></span></h2>
+                    <p>День: <span id="game-day">1</span></p>
+                </div>
+                <div class="stats-container">
+                    <div class="stat">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Популярность</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill popularity" id="popularity-bar"></div>
+                            </div>
+                            <div class="stat-value" id="popularity-value">50</div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Экономика</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill economy" id="economy-bar"></div>
+                            </div>
+                            <div class="stat-value" id="economy-value">50</div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">⚔️</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Армия</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill military" id="military-bar"></div>
+                            </div>
+                            <div class="stat-value" id="military-value">50</div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">🏛️</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Политика</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill politics" id="politics-bar"></div>
+                            </div>
+                            <div class="stat-value" id="politics-value">50</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Область событий -->
+            <div class="event-container">
+                <div class="event-card">
+                    <div class="event-header">
+                        <span class="event-type" id="event-type">Событие</span>
+                        <span class="event-source" id="event-source"></span>
+                    </div>
+                    <div class="event-content">
+                        <h3 id="event-title">Заголовок события</h3>
+                        <p id="event-description">Описание события</p>
+                    </div>
+                    <div class="event-choices" id="event-choices">
+                        <!-- Кнопки выбора будут добавлены динамически -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Лог событий -->
+            <div class="event-log">
+                <h3>История решений</h3>
+                <div id="log-content"></div>
+            </div>
+        </div>
+
+        <!-- Экран окончания игры -->
+        <div id="game-over-screen" class="screen">
+            <div class="game-over-content">
+                <h1>ИГРА ОКОНЧЕНА</h1>
+                <div id="game-over-reason"></div>
+                <div class="final-stats">
+                    <h3>Финальные показатели:</h3>
+                    <p>Дней у власти: <span id="final-days"></span></p>
+                    <p>Популярность: <span id="final-popularity"></span></p>
+                    <p>Экономика: <span id="final-economy"></span></p>
+                    <p>Армия: <span id="final-military"></span></p>
+                    <p>Политика: <span id="final-politics"></span></p>
+                </div>
+                <button class="btn-primary" onclick="location.reload()">Начать заново</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

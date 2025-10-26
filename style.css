@@ -1,0 +1,466 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#game-container {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Общие стили для экранов */
+.screen {
+    display: none;
+    padding: 20px;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Стартовый экран */
+#start-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.title-section h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    letter-spacing: 10px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+    to {
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+    }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #a0a0a0;
+    margin-bottom: 40px;
+    letter-spacing: 5px;
+}
+
+.intro-text {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: left;
+    backdrop-filter: blur(10px);
+}
+
+.intro-text p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.intro-text ul {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.intro-text li {
+    padding: 8px 0;
+    border-left: 3px solid #4CAF50;
+    padding-left: 15px;
+    margin-bottom: 10px;
+}
+
+/* Кнопки */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Игровой экран */
+#game-screen {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Статусная панель */
+.status-bar {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.president-info {
+    margin-bottom: 20px;
+}
+
+.president-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.stat-icon {
+    font-size: 2rem;
+    margin-right: 15px;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    margin-bottom: 5px;
+}
+
+.stat-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.stat-fill {
+    height: 100%;
+    transition: width 0.5s ease, background-color 0.5s ease;
+    border-radius: 10px;
+}
+
+.stat-fill.popularity {
+    background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+}
+
+.stat-fill.economy {
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.stat-fill.military {
+    background: linear-gradient(90deg, #fa709a 0%, #fee140 100%);
+}
+
+.stat-fill.politics {
+    background: linear-gradient(90deg, #30cfd0 0%, #330867 100%);
+}
+
+.stat-value {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Карточка события */
+.event-container {
+    margin-bottom: 20px;
+}
+
+.event-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.event-type {
+    background: #667eea;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.event-source {
+    color: #a0a0a0;
+    font-style: italic;
+}
+
+.event-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.event-content p {
+    line-height: 1.6;
+    font-size: 1.1rem;
+    color: #d0d0d0;
+    margin-bottom: 25px;
+}
+
+.event-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.choice-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+    font-size: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.choice-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.choice-btn:hover::before {
+    left: 100%;
+}
+
+.choice-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateX(5px);
+}
+
+.choice-btn strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.choice-effects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.effect {
+    padding: 3px 10px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.effect.positive {
+    color: #4CAF50;
+}
+
+.effect.negative {
+    color: #f44336;
+}
+
+/* Лог событий */
+.event-log {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    backdrop-filter: blur(10px);
+}
+
+.event-log h3 {
+    margin-bottom: 15px;
+    color: #a0a0a0;
+    font-size: 1rem;
+}
+
+#log-content {
+    font-size: 0.9rem;
+}
+
+.log-entry {
+    padding: 10px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    border-left: 3px solid #667eea;
+}
+
+.log-entry .log-day {
+    color: #667eea;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Экран окончания игры */
+#game-over-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.game-over-content {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 50px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    max-width: 600px;
+}
+
+.game-over-content h1 {
+    font-size: 3rem;
+    color: #f44336;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(244, 67, 54, 0.5);
+}
+
+#game-over-reason {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.final-stats {
+    text-align: left;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.final-stats h3 {
+    margin-bottom: 15px;
+    color: #667eea;
+}
+
+.final-stats p {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.final-stats span {
+    float: right;
+    font-weight: bold;
+}
+
+/* Скроллбар */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Анимации */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.event-card {
+    animation: slideIn 0.5s ease;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .title-section h1 {
+        font-size: 2.5rem;
+        letter-spacing: 5px;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .event-content h3 {
+        font-size: 1.4rem;
+    }
+
+    .choice-btn {
+        padding: 15px;
+    }
+}
