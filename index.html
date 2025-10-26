@@ -35,6 +35,18 @@
                 <div class="president-info">
                     <h2>Президент <span id="president-name"></span></h2>
                     <p>День: <span id="game-day">1</span></p>
+                    <div class="resources">
+                        <div class="resource">
+                            <span class="resource-icon">💵</span>
+                            <span class="resource-label">Казна:</span>
+                            <span id="money-value" class="resource-value">1000 млрд</span>
+                        </div>
+                        <div class="resource">
+                            <span class="resource-icon">⭐</span>
+                            <span class="resource-label">Влияние:</span>
+                            <span id="influence-value" class="resource-value">100</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="stats-container">
                     <div class="stat">
@@ -75,6 +87,133 @@
                                 <div class="stat-fill politics" id="politics-bar"></div>
                             </div>
                             <div class="stat-value" id="politics-value">50</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Панель советников и фракций -->
+            <div class="secondary-panels">
+                <!-- Советники -->
+                <div class="advisors-panel panel">
+                    <h3>Советники</h3>
+                    <div class="advisors-grid" id="advisors-grid">
+                        <div class="advisor-card">
+                            <div class="advisor-avatar">👩‍💼</div>
+                            <div class="advisor-details">
+                                <div class="advisor-name">Анна Петрова</div>
+                                <div class="advisor-role">Минфин</div>
+                                <div class="advisor-loyalty">
+                                    Лояльность: <span id="advisor-economics-loyalty">70</span>%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="advisor-card">
+                            <div class="advisor-avatar">👨‍✈️</div>
+                            <div class="advisor-details">
+                                <div class="advisor-name">Генерал Сидоров</div>
+                                <div class="advisor-role">Минобороны</div>
+                                <div class="advisor-loyalty">
+                                    Лояльность: <span id="advisor-defense-loyalty">60</span>%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="advisor-card">
+                            <div class="advisor-avatar">👨‍💼</div>
+                            <div class="advisor-details">
+                                <div class="advisor-name">Виктор Кузнецов</div>
+                                <div class="advisor-role">МВД</div>
+                                <div class="advisor-loyalty">
+                                    Лояльность: <span id="advisor-internal-loyalty">80</span>%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="advisor-card">
+                            <div class="advisor-avatar">👩‍🎓</div>
+                            <div class="advisor-details">
+                                <div class="advisor-name">Ольга Смирнова</div>
+                                <div class="advisor-role">МИД</div>
+                                <div class="advisor-loyalty">
+                                    Лояльность: <span id="advisor-foreign-loyalty">75</span>%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="advisor-card">
+                            <div class="advisor-avatar">👩‍⚕️</div>
+                            <div class="advisor-details">
+                                <div class="advisor-name">Мария Иванова</div>
+                                <div class="advisor-role">Соцполитика</div>
+                                <div class="advisor-loyalty">
+                                    Лояльность: <span id="advisor-social-loyalty">65</span>%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="advisor-card">
+                            <div class="advisor-avatar">🕴️</div>
+                            <div class="advisor-details">
+                                <div class="advisor-name">Дмитрий Волков</div>
+                                <div class="advisor-role">Администрация</div>
+                                <div class="advisor-loyalty">
+                                    Лояльность: <span id="advisor-chief-loyalty">50</span>%
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Фракции -->
+                <div class="factions-panel panel">
+                    <h3>Отношения с фракциями</h3>
+                    <div class="factions-list">
+                        <div class="faction-item">
+                            <div class="faction-header">
+                                <span class="faction-icon">💼</span>
+                                <span class="faction-name">Олигархи</span>
+                            </div>
+                            <div class="faction-bar">
+                                <div class="faction-fill" id="faction-oligarchs-bar"></div>
+                            </div>
+                            <div class="faction-value" id="faction-oligarchs-value">50</div>
+                        </div>
+                        <div class="faction-item">
+                            <div class="faction-header">
+                                <span class="faction-icon">🎖️</span>
+                                <span class="faction-name">Военные</span>
+                            </div>
+                            <div class="faction-bar">
+                                <div class="faction-fill" id="faction-military-bar"></div>
+                            </div>
+                            <div class="faction-value" id="faction-military-value">50</div>
+                        </div>
+                        <div class="faction-item">
+                            <div class="faction-header">
+                                <span class="faction-icon">🧑‍🤝‍🧑</span>
+                                <span class="faction-name">Народ</span>
+                            </div>
+                            <div class="faction-bar">
+                                <div class="faction-fill" id="faction-people-bar"></div>
+                            </div>
+                            <div class="faction-value" id="faction-people-value">50</div>
+                        </div>
+                        <div class="faction-item">
+                            <div class="faction-header">
+                                <span class="faction-icon">🎓</span>
+                                <span class="faction-name">Интеллигенция</span>
+                            </div>
+                            <div class="faction-bar">
+                                <div class="faction-fill" id="faction-intellectuals-bar"></div>
+                            </div>
+                            <div class="faction-value" id="faction-intellectuals-value">50</div>
+                        </div>
+                        <div class="faction-item">
+                            <div class="faction-header">
+                                <span class="faction-icon">📋</span>
+                                <span class="faction-name">Чиновники</span>
+                            </div>
+                            <div class="faction-bar">
+                                <div class="faction-fill" id="faction-bureaucrats-bar"></div>
+                            </div>
+                            <div class="faction-value" id="faction-bureaucrats-value">50</div>
                         </div>
                     </div>
                 </div>
